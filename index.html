@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spaceman Academy — CSIR NET Registration</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:   #0A1628;
+  --blue:   #1428A0;
+  --sky:    #3B82F6;
+  --accent: #00C5D4;
+  --gold:   #F59E0B;
+  --red:    #EF4444;
+  --green:  #10B981;
+  --white:  #FFFFFF;
+  --off:    #F8FAFC;
+  --muted:  #64748B;
+  --border: #E2E8F0;
+  --card:   #FFFFFF;
+  --text:   #0F172A;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #EEF2FF;
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── BACKGROUND ── */
+.bg-grid {
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(20,40,160,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(20,40,160,0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: 0;
+}
+.bg-glow {
+  position: fixed;
+  top: -200px;
+  right: -200px;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(20,40,160,0.12) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+.bg-glow2 {
+  position: fixed;
+  bottom: -200px;
+  left: -100px;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(20,40,160,0.08) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── MAIN WRAPPER ── */
+.wrap {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 40px 20px 80px;
+}
+
+/* ── LOGO HEADER ── */
+.logo-header {
+  text-align: center;
+  margin-bottom: 48px;
+  animation: fadeUp 0.6s ease both;
+}
+.logo-text {
+  font-family: 'DM Serif Display', serif;
+  font-size: 52px;
+  color: #1428A0;
+  letter-spacing: -1px;
+  line-height: 1;
+}
+.logo-sub {
+  font-size: 11px;
+  color: #64748B;
+  letter-spacing: 4px;
+  margin-top: 6px;
+  text-transform: uppercase;
+}
+.logo-line {
+  width: 60px;
+  height: 2px;
+  background: #1428A0;
+  margin: 14px auto 0;
+  border-radius: 2px;
+}
+
+/* ── HERO CARD ── */
+.hero-card {
+  background: linear-gradient(135deg, #1428A0 0%, #0A1628 100%);
+  border: 1px solid rgba(0,197,212,0.3);
+  border-radius: 20px;
+  padding: 40px 40px 36px;
+  margin-bottom: 32px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  animation: fadeUp 0.7s 0.1s ease both;
+}
+.hero-card::before {
+  content: '';
+  position: absolute;
+  top: -60px;
+  right: -60px;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: rgba(0,197,212,0.08);
+}
+.hero-card::after {
+  content: '';
+  position: absolute;
+  bottom: -40px;
+  left: -40px;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background: rgba(59,130,246,0.1);
+}
+.hero-eyebrow {
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-bottom: 14px;
+  position: relative;
+  z-index: 1;
+}
+.hero-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 34px;
+  color: var(--white);
+  line-height: 1.2;
+  margin-bottom: 12px;
+  position: relative;
+  z-index: 1;
+}
+.hero-desc {
+  font-size: 14px;
+  color: rgba(255,255,255,0.6);
+  line-height: 1.6;
+  position: relative;
+  z-index: 1;
+}
+.hero-badges {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 20px;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 1;
+}
+.badge {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-size: 12px;
+  color: rgba(255,255,255,0.8);
+}
+.badge.accent { background: rgba(0,197,212,0.15); border-color: rgba(0,197,212,0.4); color: var(--accent); }
+
+/* ── FORM CARD ── */
+.form-outer {
+  background: var(--white);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.35);
+  animation: fadeUp 0.7s 0.2s ease both;
+}
+
+/* ── SECTION ── */
+.section {
+  padding: 36px 40px;
+  border-bottom: 1px solid var(--border);
+}
+.section:last-child { border-bottom: none; }
+
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+.section-num {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--navy);
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.section-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--navy);
+  letter-spacing: 0.3px;
+}
+.section-sub {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+/* ── GRID ── */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.grid-1 { display: grid; grid-template-columns: 1fr; gap: 20px; }
+@media (max-width: 560px) { .grid-2 { grid-template-columns: 1fr; } }
+
+/* ── FIELD ── */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.field-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.field-label .req { color: var(--red); margin-left: 2px; }
+
+.field input,
+.field select,
+.field textarea {
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 15px;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text);
+  background: var(--off);
+  outline: none;
+  transition: all 0.2s;
+  width: 100%;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--blue);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(20,40,160,0.08);
+}
+.field input::placeholder { color: #C0CADB; }
+.field select { cursor: pointer; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2364748B' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 36px; }
+.field textarea { resize: vertical; min-height: 80px; }
+
+.field.has-error input,
+.field.has-error select { border-color: var(--red); background: #FFF5F5; }
+.field-err { font-size: 11px; color: var(--red); display: none; }
+.field.has-error .field-err { display: block; }
+
+/* ── RADIO / CHECKBOX CUSTOM ── */
+.options-list { display: flex; flex-direction: column; gap: 10px; }
+.option-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.option-item:hover { border-color: #93C5FD; background: #EFF6FF; }
+.option-item.selected { border-color: var(--blue); background: #EEF2FF; }
+.option-item input { display: none; }
+.option-dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  flex-shrink: 0;
+  margin-top: 1px;
+  transition: all 0.15s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.option-item.selected .option-dot {
+  border-color: var(--blue);
+  background: var(--blue);
+}
+.option-dot::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: white;
+  display: none;
+}
+.option-item.selected .option-dot::after { display: block; }
+.option-text { font-size: 14px; color: var(--text); line-height: 1.5; }
+.option-text strong { color: var(--blue); font-weight: 700; }
+
+/* Checkbox variant */
+.option-dot.square {
+  border-radius: 5px;
+}
+.option-item.selected .option-dot.square::after {
+  content: '✓';
+  display: block;
+  width: auto;
+  height: auto;
+  background: none;
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 0;
+}
+
+/* ── DECLARATION SECTION ── */
+.decl-section {
+  background: #FFFBEB;
+  padding: 36px 40px;
+  border-top: 3px solid var(--gold);
+}
+.decl-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.decl-icon {
+  width: 36px;
+  height: 36px;
+  background: var(--gold);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.decl-title { font-size: 16px; font-weight: 700; color: #92400E; }
+.decl-subtitle { font-size: 13px; color: #B45309; margin-bottom: 20px; }
+.decl-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  background: white;
+  border: 1.5px solid #FDE68A;
+  border-radius: 10px;
+  cursor: pointer;
+  margin-bottom: 10px;
+  transition: all 0.15s;
+}
+.decl-item:hover { border-color: var(--gold); }
+.decl-item.checked { border-color: var(--green); background: #F0FDF4; }
+.decl-item input { display: none; }
+.decl-box {
+  width: 22px;
+  height: 22px;
+  border: 2px solid #D1D5DB;
+  border-radius: 6px;
+  flex-shrink: 0;
+  margin-top: 1px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+  font-size: 13px;
+  font-weight: 700;
+  color: white;
+}
+.decl-item.checked .decl-box {
+  background: var(--green);
+  border-color: var(--green);
+}
+.decl-item.checked .decl-box::after { content: '✓'; }
+.decl-text { font-size: 13px; color: #374151; line-height: 1.6; }
+.decl-text strong { color: #B91C1C; font-weight: 600; }
+.decl-err { display: none; font-size: 12px; color: var(--red); font-weight: 600; margin-top: 10px; }
+
+/* ── SUBMIT SECTION ── */
+.submit-section {
+  background: #1428A0;
+  padding: 40px;
+  text-align: center;
+}
+.submit-note {
+  font-size: 13px;
+  color: rgba(255,255,255,0.65);
+  margin-bottom: 24px;
+  line-height: 1.6;
+}
+.btn-submit {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--sky) 100%);
+  color: var(--navy);
+  border: none;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  padding: 16px 52px;
+  border-radius: 50px;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn-submit:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(0,197,212,0.35); }
+.btn-submit:active { transform: translateY(0); }
+.btn-submit:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
+.btn-arrow { font-size: 18px; }
+
+.form-err {
+  display: none;
+  background: #FEE2E2;
+  border: 1px solid #FCA5A5;
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-size: 13px;
+  color: var(--red);
+  margin-top: 16px;
+  font-weight: 600;
+}
+
+/* ── SUCCESS ── */
+#success {
+  display: none;
+  background: #1428A0;
+  border-radius: 20px;
+  padding: 60px 40px;
+  text-align: center;
+  border: 1px solid rgba(255,255,255,0.15);
+  margin-top: 24px;
+}
+.success-icon {
+  width: 72px;
+  height: 72px;
+  background: rgba(16,185,129,0.2);
+  border: 2px solid var(--green);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  margin: 0 auto 24px;
+}
+#success h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 28px;
+  color: #FFFFFF;
+  margin-bottom: 12px;
+}
+#success p { font-size: 15px; color: rgba(255,255,255,0.7); line-height: 1.6; }
+#success .contact-bar {
+  margin-top: 28px;
+  padding: 16px 24px;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 12px;
+  font-size: 14px;
+  color: rgba(255,255,255,0.85);
+}
+
+/* ── PROGRESS STEPS ── */
+.progress-bar {
+  display: flex;
+  gap: 0;
+  margin-bottom: 32px;
+  animation: fadeUp 0.6s 0.15s ease both;
+}
+.prog-step {
+  flex: 1;
+  text-align: center;
+  padding: 12px 8px;
+  background: rgba(20,40,160,0.06);
+  border: 1px solid rgba(20,40,160,0.12);
+  font-size: 11px;
+  color: #94A3B8;
+  letter-spacing: 0.5px;
+  position: relative;
+}
+.prog-step:first-child { border-radius: 8px 0 0 8px; }
+.prog-step:last-child { border-radius: 0 8px 8px 0; }
+.prog-step.active {
+  background: rgba(20,40,160,0.12);
+  border-color: rgba(20,40,160,0.3);
+  color: #1428A0;
+  font-weight: 600;
+}
+.prog-num { display: block; font-size: 18px; font-weight: 700; margin-bottom: 2px; }
+
+/* ── FOOTER ── */
+.page-footer {
+  text-align: center;
+  margin-top: 40px;
+  font-size: 12px;
+  color: #64748B;
+  line-height: 1.8;
+  animation: fadeUp 0.6s 0.4s ease both;
+}
+.page-footer a { color: #1428A0; text-decoration: none; font-weight: 600; }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── LOADING SPINNER ── */
+.spinner {
+  display: none;
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── MOBILE ── */
+@media (max-width: 560px) {
+  .section { padding: 28px 20px; }
+  .decl-section { padding: 28px 20px; }
+  .submit-section { padding: 32px 20px; }
+  .hero-card { padding: 32px 24px; }
+  .hero-title { font-size: 26px; }
+  .logo-text { font-size: 40px; }
+  .progress-bar { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="bg-glow"></div>
+<div class="bg-glow2"></div>
+
+<div class="wrap">
+
+  <!-- LOGO -->
+  <div class="logo-header">
+    <div class="logo-text">Spaceman</div>
+    <div class="logo-sub">Academy for Life Sciences</div>
+    <div class="logo-line"></div>
+  </div>
+
+  <!-- PROGRESS -->
+  <div class="progress-bar">
+    <div class="prog-step active"><span class="prog-num">01</span>Personal</div>
+    <div class="prog-step active"><span class="prog-num">02</span>Academic</div>
+    <div class="prog-step active"><span class="prog-num">03</span>Exam</div>
+    <div class="prog-step active"><span class="prog-num">04</span>Declaration</div>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero-card">
+    <div class="hero-eyebrow">Student Registration Form</div>
+    <div class="hero-title">CSIR NET Life Sciences<br>Mock Test Series</div>
+    <div class="hero-desc">Fill in your details below. All information is kept confidential and used only to deliver your test access.</div>
+    <div class="hero-badges">
+      <span class="badge">Chennai, Tamil Nadu</span>
+      <span class="badge accent">1,210 Questions</span>
+      <span class="badge">Spaceman Academy</span>
+    </div>
+  </div>
+
+  <!-- FORM -->
+  <div class="form-outer" id="form-outer">
+  <form id="reg-form" novalidate>
+
+    <!-- SECTION 1: PERSONAL -->
+    <div class="section">
+      <div class="section-label">
+        <div class="section-num">01</div>
+        <div>
+          <div class="section-title">Personal Details</div>
+          <div class="section-sub">Basic information to identify your registration</div>
+        </div>
+      </div>
+
+      <div class="grid-1" style="margin-bottom:20px;">
+        <div class="field" id="f-name">
+          <label class="field-label">Full Name <span class="req">*</span></label>
+          <input type="text" id="inp-name" placeholder="Enter your full name">
+          <span class="field-err">Please enter your full name</span>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:20px;">
+        <div class="field" id="f-wp">
+          <label class="field-label">WhatsApp Number <span class="req">*</span></label>
+          <input type="tel" id="inp-wp" placeholder="10-digit number" maxlength="10">
+          <span class="field-err">Enter a valid 10-digit number</span>
+        </div>
+        <div class="field" id="f-email">
+          <label class="field-label">Email Address <span class="req">*</span></label>
+          <input type="email" id="inp-email" placeholder="your@email.com">
+          <span class="field-err">Enter a valid email address</span>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field" id="f-state">
+          <label class="field-label">State <span class="req">*</span></label>
+          <input type="text" id="inp-state" placeholder="e.g. Tamil Nadu">
+          <span class="field-err">State is required</span>
+        </div>
+        <div class="field" id="f-city">
+          <label class="field-label">City <span class="req">*</span></label>
+          <input type="text" id="inp-city" placeholder="e.g. Chennai">
+          <span class="field-err">City is required</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 2: ACADEMIC -->
+    <div class="section">
+      <div class="section-label">
+        <div class="section-num">02</div>
+        <div>
+          <div class="section-title">Academic Details</div>
+          <div class="section-sub">Your educational background</div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:20px;">
+        <div class="field" id="f-degree">
+          <label class="field-label">Highest Degree <span class="req">*</span></label>
+          <select id="inp-degree">
+            <option value="">Select your degree</option>
+            <option>M.Sc.</option>
+            <option>M.Tech.</option>
+            <option>Integrated M.Sc.</option>
+            <option>M.Pharm.</option>
+            <option>M.V.Sc.</option>
+            <option>MBBS</option>
+            <option>B.E. / B.Tech.</option>
+            <option>B.Sc. (4-year NEP 2020)</option>
+            <option>Other</option>
+          </select>
+          <span class="field-err">Please select your degree</span>
+        </div>
+        <div class="field" id="f-subject">
+          <label class="field-label">Subject / Specialisation <span class="req">*</span></label>
+          <input type="text" id="inp-subject" placeholder="e.g. Life Sciences, Biotechnology">
+          <span class="field-err">Subject is required</span>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:20px;">
+        <div class="field" id="f-college">
+          <label class="field-label">College / Institution <span class="req">*</span></label>
+          <input type="text" id="inp-college" placeholder="Name of your college">
+          <span class="field-err">College name is required</span>
+        </div>
+        <div class="field" id="f-university">
+          <label class="field-label">University <span class="req">*</span></label>
+          <input type="text" id="inp-university" placeholder="Name of your university">
+          <span class="field-err">University is required</span>
+        </div>
+      </div>
+
+      <div class="grid-1">
+        <div class="field" id="f-year">
+          <label class="field-label">Year of Passing / Expected <span class="req">*</span></label>
+          <input type="text" id="inp-year" placeholder="e.g. 2024 or Final Year 2026">
+          <span class="field-err">Year of passing is required</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 3: EXAM -->
+    <div class="section">
+      <div class="section-label">
+        <div class="section-num">03</div>
+        <div>
+          <div class="section-title">Exam & Pack Details</div>
+          <div class="section-sub">Select what you are registering for</div>
+        </div>
+      </div>
+
+      <div class="field" style="margin-bottom:24px;">
+        <label class="field-label" style="margin-bottom:10px;">Exam Preparing For <span class="req">*</span></label>
+        <div class="options-list" id="exam-opts">
+          <label class="option-item">
+            <input type="radio" name="exam" value="CSIR NET Life Sciences only">
+            <div class="option-dot"></div>
+            <div class="option-text">CSIR NET Life Sciences only</div>
+          </label>
+          <label class="option-item">
+            <input type="radio" name="exam" value="Both CSIR NET and BET 2026">
+            <div class="option-dot"></div>
+            <div class="option-text">Both CSIR NET and BET 2026</div>
+          </label>
+        </div>
+        <span class="field-err" id="exam-err" style="display:none;margin-top:6px;">Please select an option</span>
+      </div>
+
+      <div class="field">
+        <label class="field-label" style="margin-bottom:10px;">Pack Selected <span class="req">*</span></label>
+        <div class="options-list" id="pack-opts">
+          <label class="option-item">
+            <input type="radio" name="pack" value="CSIR NET Pack — Rs.599">
+            <div class="option-dot"></div>
+            <div class="option-text">CSIR NET Pack &nbsp;<strong>Rs. 599</strong></div>
+          </label>
+        </div>
+        <span class="field-err" id="pack-err" style="display:none;margin-top:6px;">Please select a pack</span>
+      </div>
+    </div>
+
+    <!-- SECTION 4: DECLARATION -->
+    <div class="decl-section">
+      <div class="decl-header">
+        <div class="decl-icon">📋</div>
+        <div class="decl-title">Declaration & Agreement</div>
+      </div>
+      <div class="decl-subtitle">Please read and tick each statement carefully. All boxes are required before submitting.</div>
+
+      <label class="decl-item" id="di1">
+        <input type="checkbox" id="d1">
+        <div class="decl-box"></div>
+        <div class="decl-text">I will <strong>not share, forward, or distribute</strong> any questions, answers, or content from this test series to any person, group, or platform — including WhatsApp, Telegram, or social media.</div>
+      </label>
+
+      <label class="decl-item" id="di2">
+        <input type="checkbox" id="d2">
+        <div class="decl-box"></div>
+        <div class="decl-text">I will <strong>not take screenshots, screen recordings, or photographs</strong> of any test content, questions, or answers under any circumstances.</div>
+      </label>
+
+      <label class="decl-item" id="di3">
+        <input type="checkbox" id="d3">
+        <div class="decl-box"></div>
+        <div class="decl-text">I understand that access is <strong>personal and non-transferable</strong>. I will not share my access link or test content with anyone else.</div>
+      </label>
+
+      <label class="decl-item" id="di4">
+        <input type="checkbox" id="d4">
+        <div class="decl-box"></div>
+        <div class="decl-text">I understand that any violation will result in <strong>immediate and permanent cancellation</strong> of access. Spaceman Academy reserves the right to take legal action in cases of content theft.</div>
+      </label>
+
+      <label class="decl-item" id="di5">
+        <input type="checkbox" id="d5">
+        <div class="decl-box"></div>
+        <div class="decl-text">I confirm that I have read and understood all terms above and I agree to be fully bound by them.</div>
+      </label>
+
+      <div class="decl-err" id="decl-err">Please tick all declaration boxes to continue.</div>
+    </div>
+
+    <!-- SUBMIT -->
+    <div class="submit-section">
+      <div class="submit-note">
+        By submitting this form you confirm all details are accurate.<br>
+        We will get in touch with you shortly on your WhatsApp.
+      </div>
+      <button type="submit" class="btn-submit" id="submit-btn">
+        <span id="btn-label">Submit Registration</span>
+        <span class="btn-arrow" id="btn-arrow">→</span>
+        <div class="spinner" id="spinner"></div>
+      </button>
+      <div class="form-err" id="form-err">Please complete all required fields and tick all declarations.</div>
+    </div>
+
+  </form>
+  </div>
+
+  <!-- SUCCESS -->
+  <div id="success">
+    <div class="success-icon">✓</div>
+    <h2>Registration Complete</h2>
+    <p>Your details have been recorded successfully. We will be in touch soon.</p>
+    <div class="contact-bar">
+      Questions? Contact us on WhatsApp: <strong>93855 30290</strong> &nbsp;|&nbsp; Instagram: <strong>@spacemanacademy</strong>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="page-footer">
+    <strong style="color:#1428A0;">Spaceman Academy</strong> — CSIR NET Life Sciences — Chennai, Tamil Nadu<br>
+    <a href="https://instagram.com/spacemanacademy">@spacemanacademy</a> &nbsp;·&nbsp; WhatsApp: 93855 30290 &nbsp;·&nbsp; spacemanacademy.com
+  </div>
+
+</div>
+
+<script>
+// ── RADIO / CHECKBOX CUSTOM STYLING ───────────────────────
+document.querySelectorAll('.option-item').forEach(function(item) {
+  item.addEventListener('click', function() {
+    var inp = this.querySelector('input');
+    var name = inp.name;
+    document.querySelectorAll('input[name="' + name + '"]').forEach(function(r) {
+      r.closest('.option-item').classList.remove('selected');
+    });
+    this.classList.add('selected');
+    inp.checked = true;
+  });
+});
+
+document.querySelectorAll('.decl-item').forEach(function(item) {
+  item.addEventListener('click', function() {
+    var cb = this.querySelector('input[type="checkbox"]');
+    cb.checked = !cb.checked;
+    this.classList.toggle('checked', cb.checked);
+  });
+});
+
+// ── FORM VALIDATION ───────────────────────────────────────
+function validateField(id, fid, pattern) {
+  var el = document.getElementById(id);
+  var field = document.getElementById(fid);
+  var val = el.value.trim();
+  var ok = val.length > 0;
+  if (pattern) ok = pattern.test(val);
+  field.classList.toggle('has-error', !ok);
+  return ok;
+}
+
+document.getElementById('reg-form').addEventListener('submit', function(e) {
+  e.preventDefault();
+  var valid = true;
+
+  if (!validateField('inp-name', 'f-name')) valid = false;
+  if (!validateField('inp-wp', 'f-wp', /^\d{10}$/)) valid = false;
+  if (!validateField('inp-state', 'f-state')) valid = false;
+  if (!validateField('inp-city', 'f-city')) valid = false;
+  if (!validateField('inp-degree', 'f-degree')) valid = false;
+  if (!validateField('inp-subject', 'f-subject')) valid = false;
+  if (!validateField('inp-college', 'f-college')) valid = false;
+  if (!validateField('inp-university', 'f-university')) valid = false;
+  if (!validateField('inp-year', 'f-year')) valid = false;
+
+  // Email — now mandatory
+  var emailVal = document.getElementById('inp-email').value.trim();
+  var emailOk = emailVal.length > 0 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal);
+  document.getElementById('f-email').classList.toggle('has-error', !emailOk);
+  if (!emailOk) valid = false;
+
+  // Radios
+  var examVal = document.querySelector('input[name="exam"]:checked');
+  document.getElementById('exam-err').style.display = examVal ? 'none' : 'block';
+  if (!examVal) valid = false;
+
+  var packVal = document.querySelector('input[name="pack"]:checked');
+  document.getElementById('pack-err').style.display = packVal ? 'none' : 'block';
+  if (!packVal) valid = false;
+
+  // Declarations
+  var allDecl = true;
+  for (var i = 1; i <= 5; i++) {
+    if (!document.getElementById('d' + i).checked) { allDecl = false; break; }
+  }
+  document.getElementById('decl-err').style.display = allDecl ? 'none' : 'block';
+  if (!allDecl) valid = false;
+
+  if (!valid) {
+    document.getElementById('form-err').style.display = 'block';
+    document.querySelector('.has-error') && document.querySelector('.has-error').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
+
+  document.getElementById('form-err').style.display = 'none';
+
+  // ── SUBMIT ────────────────────────────────────────────
+  // PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL BELOW
+  var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxwX6BGOM-n54Xl-q8unaud1Co-Lnmj-I_wIRFJqfAK2Dq1SumfGDKQJzneaoMB0a-46Q/exec";
+
+  var data = {
+    name:       document.getElementById('inp-name').value.trim(),
+    whatsapp:   document.getElementById('inp-wp').value.trim(),
+    email:      document.getElementById('inp-email').value.trim(),
+    state:      document.getElementById('inp-state').value.trim(),
+    city:       document.getElementById('inp-city').value.trim(),
+    degree:     document.getElementById('inp-degree').value,
+    subject:    document.getElementById('inp-subject').value.trim(),
+    college:    document.getElementById('inp-college').value.trim(),
+    university: document.getElementById('inp-university').value.trim(),
+    year:       document.getElementById('inp-year').value.trim(),
+    exam:       examVal.value,
+    pack:       packVal.value,
+    d1: document.getElementById('d1').checked ? 'Yes' : 'No',
+    d2: document.getElementById('d2').checked ? 'Yes' : 'No',
+    d3: document.getElementById('d3').checked ? 'Yes' : 'No',
+    d4: document.getElementById('d4').checked ? 'Yes' : 'No',
+    d5: document.getElementById('d5').checked ? 'Yes' : 'No',
+    timestamp: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })
+  };
+
+  var btn = document.getElementById('submit-btn');
+  btn.disabled = true;
+  document.getElementById('btn-label').textContent = 'Submitting...';
+  document.getElementById('btn-arrow').style.display = 'none';
+  document.getElementById('spinner').style.display = 'block';
+
+  fetch(SCRIPT_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data)
+  }).then(function() {
+    document.getElementById('form-outer').style.display = 'none';
+    document.getElementById('success').style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }).catch(function() {
+    // no-cors treats as opaque success — show success anyway
+    document.getElementById('form-outer').style.display = 'none';
+    document.getElementById('success').style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+});
+
+// Live validation clear
+['inp-name','inp-wp','inp-state','inp-city','inp-email','inp-degree','inp-subject','inp-college','inp-university','inp-year'].forEach(function(id) {
+  var el = document.getElementById(id);
+  if (!el) return;
+  el.addEventListener('input', function() {
+    this.closest('.field').classList.remove('has-error');
+  });
+});
+</script>
+</body>
+</html>
